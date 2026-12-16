@@ -24,5 +24,8 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             UserSeeder::class,
         ]);
+
+        //Factories
+        User::factory(100)->create();
     }
 }
