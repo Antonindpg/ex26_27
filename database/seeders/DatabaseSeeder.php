@@ -18,5 +18,11 @@ class DatabaseSeeder extends Seeder
     {
         // Activar la protecció d'assignació massiva $fillable[] i $guarded[]
         Model::reguard(); 
+
+        //Seeders
+        $this -> call([
+            RoleSeeder::class,
+            UserSeeder::class,
+        ]);
     }
 }

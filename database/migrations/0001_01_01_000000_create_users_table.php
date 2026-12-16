@@ -27,7 +27,7 @@ return new class extends Migration
             $table->string('phone', 20)->nullable();
             $table->string('password');
             $table->rememberToken();
-            $table->foreignId('role_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
+            $table->foreignId('role_id')->default(2)->constrained()->onUpdate('restrict')->onDelete('restrict');
             $table->timestamps();
         });
 
