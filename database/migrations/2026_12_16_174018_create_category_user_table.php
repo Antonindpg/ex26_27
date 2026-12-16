@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('incidents', function (Blueprint $table) {
+        Schema::create('category_user', function (Blueprint $table) {
             $table->id();
             $table->string('description');
-            $table->enum('status',['pending','working','closed']);
+            $table->enum('status', ['pending', 'working', 'closed'])->default('pending');
             $table->enum('priority', ['low', 'medium', 'high']);
             $table->foreignId('category_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
             $table->foreignId('user_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('incidents');
+        Schema::dropIfExists('category_user');
     }
 };

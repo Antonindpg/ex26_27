@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Models\Role;
+use App\Models\Category;
 
 class UserSeeder extends Seeder
 {
@@ -35,7 +36,7 @@ class UserSeeder extends Seeder
         $usuaris = json_decode($jsonData, true);
         try {
             foreach ($usuaris['usuaris']['usuari'] as $usuari) {
-                User::create([
+                $newUser = User::create([
                     'first_name' => $usuari['first_name'],
                     'last_name'  => $usuari['last_name'],
                     'dni'        => $usuari['dni'],
@@ -44,6 +45,19 @@ class UserSeeder extends Seeder
                     'phone'      => $usuari['phone'],
                     'password'   => Hash::make($usuari['password']),
                 ]);
+                foreach ($usuari['incidents'] as $incident) {
+                    $category = Category::create([
+                        //L'id del darrer usuari creat és $user->id, ja que estem dins del bucle de creació d'usuaris
+                        'user_id' => $newUser->id,
+                        'name' => $incident['category'],
+                    ]);
+
+                    //Afegim a la M:N entre usuaris i categories amb les dades de la taula pivot
+                    $newUser->Categories()->attach($category->id, [
+                        'description' => $incident['description'],
+                        'priority' => $incident['priority'],
+                    ]);
+                }
             }
         } catch (\Exception $e) {
             echo "Error al crear usuaris: " . $e->getMessage();

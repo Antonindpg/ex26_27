@@ -45,7 +45,7 @@ class User extends Authenticatable
     ];
 
     //Funcions per a tornar el nom i cognom amb la primera lletra en majúscula i guardar-los en majúscules
-    public function name(): Attribute
+    public function firstname(): Attribute
     {
         return Attribute::make(
             get: function ($value) {
@@ -66,6 +66,15 @@ class User extends Authenticatable
             set: function ($value) {
                 return strtoupper($value);
             }  // Guarda el títol en minúscules
+        );
+    }
+
+    public function email(): Attribute
+    {
+        return Attribute::make(
+            set: function ($value) {
+                return strtolower($value);
+            }  // Guarda el email en minúscules
         );
     }
 
