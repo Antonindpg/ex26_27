@@ -18,9 +18,4 @@ Route::bind('user', function ($value) {
         ? User::findOrFail($value) // Cerca per 'id'
         : User::where('email', $value)->firstOrFail(); // Cerca per 'email'
 });
-Route::get('user', [UserController::class, 'index']); // Mostra tots els posts
-Route::post('user', [UserController::class, 'store']); // Crea un nou post
-Route::get('user/{user}', [UserController::class, 'show']); // Mostra un post específic
-Route::put('user/{user}', [UserController::class, 'update']); // Actualitza un post
-Route::patch('user/{user}', [UserController::class, 'update']); // Actualitza parcialment un post
-Route::delete('user/{user}', [UserController::class, 'destroy']); // Elimina un post
+Route::apiResource('user', UserController::class); // contempla tots els mètodes a l'hora

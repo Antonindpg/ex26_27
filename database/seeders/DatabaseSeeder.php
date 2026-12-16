@@ -17,15 +17,19 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Activar la protecció d'assignació massiva $fillable[] i $guarded[]
-        Model::reguard(); 
+        Model::reguard();
 
-        //Seeders
-        $this -> call([
-            RoleSeeder::class,
-            UserSeeder::class,
-        ]);
+        try {
+            //Seeders
+            $this->call([
+                RoleSeeder::class,
+                UserSeeder::class,
+            ]);
 
-        //Factories
-        User::factory(100)->create();
+            //Factories
+            User::factory(100)->create();
+        } catch (\Exception $e) {
+            $this->command->error("Error durant l'execució dels seeders: " . $e->getMessage());
+        }
     }
 }

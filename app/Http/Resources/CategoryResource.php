@@ -17,6 +17,13 @@ class CategoryResource extends JsonResource
         return [
             'identificador' => $this->id,
             'nom' => $this->name,
+            'pivot' => $this->whenPivotLoaded('category_user', function () {
+                return [
+                    'description' => $this->description,
+                    'status' => $this->status,
+                    'priority' => $this->priority,
+                ];
+            }),
         ];
     }
 }
