@@ -11,32 +11,42 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
+use App\Http\Requests\UserRequest;
+use App\Models\Role;
+use Exception;
 
 class RegisteredUserController extends Controller
 {
-    /**
-     * Handle an incoming registration request.
-     *
-     * @throws ValidationException
-     */
-    public function store(Request $request): Response
+    public function store(UserRequest $request)
     {
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
-        ]);
+        try {
+            // Creació de l'usuari
+            $user = User::create([
+                'first_name'         => $request['firt_name'],
+                'last_name'          => $request['last_name'],
+                'email'              => $request['email'],
+                'dni'                => $request['dni'],
+                'phone'              => $request['phone'],
+                'email_verified_at'  => now(),
+                'password'           => Hash::make($request['password']),
+                'role_id'            => Role::where('name', 'visitant')->value('id'),
+            ]);
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->string('password')),
-        ]);
+            event(new Registered($user));
 
-        event(new Registered($user));
+            $token = $user->createToken('auth_token')->plainTextToken;  // Crea el token en 'personal_acces_tokens'
 
-        Auth::login($user);
+            return response()->json([
+                'access_token' => $token,
+                'token_type' => 'Bearer',
+                'user' => $user
+            ]);
+        } catch (Exception $e) {
 
-        return response()->noContent();
+            return response()->json([
+                'message' => 'S\'ha produït un error al tractar les dades',
+                'error_details' => $e->getMessage(),
+            ], 200);
+        }
     }
 }
