@@ -23,7 +23,16 @@ class CategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => 'required|min:5|max:255',
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'name.required' => "Has d'informar un nom",
+            'name.min' => "El nom ha de tenir com a mínim 5 caràcters",
+            'name.max' => "El nom ha de tenir com a màxim 255 caràcters",
         ];
     }
 }
